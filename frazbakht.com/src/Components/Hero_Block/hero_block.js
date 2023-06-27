@@ -1,10 +1,19 @@
 import react from 'react';
+import selfPicture from '../../assets/hero_block/fraz-bw.png'
+import "./hero_block.css";
+
+
+
 
 const HeroBlock = () => {
 
 
 	return (
-		<h1>Hero Block</h1>
+		<react.Fragment>
+			<div>
+
+			</div>
+		</react.Fragment>
 	)
 }
 
