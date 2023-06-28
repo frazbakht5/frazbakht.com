@@ -115,13 +115,13 @@ export default function GetToKnowMeBlock() {
 	const theme = useTheme();
 	const isSmallScreen = useMediaQuery(theme.breakpoints.down('sm'));
 
-	if(isSmallScreen){
+	if (isSmallScreen) {
 		skillsArr = skillsArr.filter(skill => !impSkills.includes(skill.name));
 	}
 	return (
 		<GetToKnowMeBlockContainer>
 
-			<SectionHeader title={experienceTitle} />
+			<SectionHeader title={experienceTitle} color='text.light' />
 			<ExperienceContainer>
 				<Grid container spacing={2} alignContent={'center'}>
 
