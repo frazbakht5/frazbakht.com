@@ -7,6 +7,8 @@ const TitleContainer = styled(Box)`
 `;
 
 export default function SectionHeader({ title }) {
+	let spacedTitle = title.split("");
+	title = spacedTitle.reduce((a, b) => a + ' ' + b);
 	title = title.split(".");
 
 	if (title.length === 1) {
@@ -33,7 +35,7 @@ export default function SectionHeader({ title }) {
 	else if (title.length === 4) {
 		return (
 			<TitleContainer>
-				<Typography variant="h5" color="text.light" sx={{ fontFamily: 'Lexend Peta, sans-serif' }}>{title[0]}&nbsp;&nbsp;&nbsp;&nbsp;{title[1]}&nbsp;&nbsp;&nbsp;&nbsp;{title[2]}&nbsp;&nbsp;&nbsp;&nbsp;{title[3]}</Typography>Typography>
+				<Typography variant="h5" color="text.light" sx={{ fontFamily: 'Lexend Peta, sans-serif' }}>{title[0]}&nbsp;&nbsp;&nbsp;&nbsp;{title[1]}&nbsp;&nbsp;&nbsp;&nbsp;{title[2]}&nbsp;&nbsp;&nbsp;&nbsp;{title[3]}</Typography>
 			</TitleContainer>
 		)
 	}

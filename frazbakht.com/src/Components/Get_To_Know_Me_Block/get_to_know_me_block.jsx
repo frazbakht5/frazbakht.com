@@ -2,7 +2,8 @@ import React from 'react'
 import ExperienceBox from './experience_box'
 import styled from '@emotion/styled';
 import SkillBox from './skills_box';
-import { Box, Grid, Stack, Typography } from "@mui/material";
+import { Box, Grid, Stack, Typography, useMediaQuery, useTheme } from "@mui/material";
+import SectionHeader from '../Common/section_header';
 
 import htmlLogo from "../../assets/get-to-know-me/html.svg"
 import cssLogo from "../../assets/get-to-know-me/css.svg"
@@ -13,11 +14,13 @@ import postgresqlLogo from "../../assets/get-to-know-me/postgresql.svg"
 import reactLogo from "../../assets/get-to-know-me/react.svg"
 import tsLogo from "../../assets/get-to-know-me/ts.svg"
 import awsLogo from "../../assets/get-to-know-me/aws.svg"
-import SectionHeader from '../Common/section_header';
+import jsLogo from "../../assets/get-to-know-me/js.svg"
+import wordpressLogo from "../../assets/get-to-know-me/wordpress.svg"
+import pythonLogo from "../../assets/get-to-know-me/python.svg"
+
 
 const GetToKnowMeBlockContainer = styled(Box)`
 	 background-color: ${({ theme }) => theme.palette.secondary.light};
-
 `;
 
 const ExperienceContainer = styled(Box)`
@@ -32,8 +35,8 @@ const SkillsContainer = styled(Box)`
 
 export default function GetToKnowMeBlock() {
 
-	const experienceTitle = 'P r o f e s s i o n a l.E x p e r i e n c e'
-	const skillsTitle = `P r o f e s s i o n a l&nbsp;&nbsp;&nbsp;&nbsp; E x p e r i e n c e`
+	const experienceTitle = 'Professional.Experience'
+	const skillsTitle = `Developement.Skills`
 
 	let experienceArr = [
 		{
@@ -72,6 +75,10 @@ export default function GetToKnowMeBlock() {
 			logo: reactLogo
 		},
 		{
+			name: "Javascript",
+			logo: jsLogo
+		},
+		{
 			name: "NodeJS",
 			logo: nodeLogo
 		},
@@ -84,6 +91,10 @@ export default function GetToKnowMeBlock() {
 			logo: goLogo
 		},
 		{
+			name: "Python",
+			logo: pythonLogo
+		},
+		{
 			name: "MongoDB",
 			logo: mongoLogo
 		},
@@ -94,13 +105,23 @@ export default function GetToKnowMeBlock() {
 		{
 			name: "AWS Services",
 			logo: awsLogo
-		}
+		},
+		{
+			name: "Wordpress",
+			logo: wordpressLogo
+		},
 	]
+	let impSkills = ["HTML", "CSS", "Python", "Typescript"]
+	const theme = useTheme();
+	const isSmallScreen = useMediaQuery(theme.breakpoints.down('sm'));
 
+	if(isSmallScreen){
+		skillsArr = skillsArr.filter(skill => !impSkills.includes(skill.name));
+	}
 	return (
 		<GetToKnowMeBlockContainer>
-			<SectionHeader title={experienceTitle} />
 
+			<SectionHeader title={experienceTitle} />
 			<ExperienceContainer>
 				<Grid container spacing={2} alignContent={'center'}>
 
@@ -115,6 +136,7 @@ export default function GetToKnowMeBlock() {
 				</Grid>
 			</ExperienceContainer>
 
+			{/* <SectionHeader title={skillsTitle} /> */}
 			<SkillsContainer>
 				<Grid container spacing={2} alignContent={'center'}>
 

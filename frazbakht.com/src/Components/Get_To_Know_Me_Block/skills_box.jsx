@@ -2,6 +2,7 @@ import styled from '@emotion/styled';
 import { Box, Paper, Stack, Typography } from '@mui/material';
 import React from 'react'
 
+
 const DivideLine = styled.div`
   height: 100%;
   width: 0.4em;
@@ -15,7 +16,13 @@ const StyledBox = styled(Box)`
   background-color:${({ theme }) => theme.palette.secondary.light};
   color: ${({ theme }) => theme.palette.text.white};
   margin: 0.5rem 3rem;
-  width:80%
+  width:80%;
+  transition: transform 0.3s ease-in-out;
+
+  &:hover {
+    transform: translateY(-10px);
+  }
+  
 `;
 
 const LogoContainer = styled(Box)`
