@@ -13,18 +13,27 @@ import postgresqlLogo from "../../assets/get-to-know-me/postgresql.svg"
 import reactLogo from "../../assets/get-to-know-me/react.svg"
 import tsLogo from "../../assets/get-to-know-me/ts.svg"
 import awsLogo from "../../assets/get-to-know-me/aws.svg"
+import SectionHeader from '../Common/section_header';
 
 const GetToKnowMeBlockContainer = styled(Box)`
 	 background-color: ${({ theme }) => theme.palette.secondary.light};
 
 `;
 
-const TitleContainer = styled(Box)`
+const ExperienceContainer = styled(Box)`
 	 padding: 2rem;
+`;
+
+const SkillsContainer = styled(Box)`
+	 padding: 2rem;
+	margin-right:2rem;
 `;
 
 
 export default function GetToKnowMeBlock() {
+
+	const experienceTitle = 'P r o f e s s i o n a l.E x p e r i e n c e'
+	const skillsTitle = `P r o f e s s i o n a l&nbsp;&nbsp;&nbsp;&nbsp; E x p e r i e n c e`
 
 	let experienceArr = [
 		{
@@ -90,35 +99,36 @@ export default function GetToKnowMeBlock() {
 
 	return (
 		<GetToKnowMeBlockContainer>
-			<TitleContainer>
-				<Typography variant="h5" color="text.light" sx={{ fontFamily: 'Lexend Peta, sans-serif' }}>P r o f e s s i o n a l&nbsp;&nbsp;&nbsp;&nbsp; E x p e r i e n c e</Typography>
-			</TitleContainer>
-			<Grid container spacing={2} alignContent={'center'}>
+			<SectionHeader title={experienceTitle} />
 
-				{experienceArr.map((el) => {
-					return <Grid item xs={12} sm={6}>
-						<Box sx={{ height: '100%' }}>
-							<ExperienceBox date={el.date} title={el.title} details={el.details} />
-						</Box>
-					</Grid>
-				})}
+			<ExperienceContainer>
+				<Grid container spacing={2} alignContent={'center'}>
 
-					<Grid container spacing={1}>
+					{experienceArr.map((el) => {
+						return <Grid item xs={12} sm={6}>
+							<Box sx={{ height: '100%' }}>
+								<ExperienceBox date={el.date} title={el.title} details={el.details} />
+							</Box>
+						</Grid>
+					})}
 
-						{skillsArr.map((el) => {
-							return <Grid item xs={6} sm={5} md={3} spacing={3} sx={{ margin: '1rem' }}>
-								<Box>
-									<SkillBox name={el.name} logo={el.logo} />
-								</Box>
-							</Grid>
-						})}
+				</Grid>
+			</ExperienceContainer>
 
-					</Grid>
+			<SkillsContainer>
+				<Grid container spacing={2} alignContent={'center'}>
 
+					{skillsArr.map((el) => {
+						return <Grid item xs={12} sm={5} md={3} >
+							<Box>
+								<SkillBox name={el.name} logo={el.logo} />
+							</Box>
+						</Grid>
+					})}
 
+				</Grid>
+			</SkillsContainer>
 
-
-			</Grid>
 		</GetToKnowMeBlockContainer>
 	)
 }
