@@ -1,8 +1,18 @@
 import React from 'react'
 import ExperienceBox from './experience_box'
 import styled from '@emotion/styled';
+import SkillBox from './skills_box';
 import { Box, Grid, Stack, Typography } from "@mui/material";
 
+import htmlLogo from "../../assets/get-to-know-me/html.svg"
+import cssLogo from "../../assets/get-to-know-me/css.svg"
+import goLogo from "../../assets/get-to-know-me/go.svg"
+import mongoLogo from "../../assets/get-to-know-me/mongo.svg"
+import nodeLogo from "../../assets/get-to-know-me/node.svg"
+import postgresqlLogo from "../../assets/get-to-know-me/postgresql.svg"
+import reactLogo from "../../assets/get-to-know-me/react.svg"
+import tsLogo from "../../assets/get-to-know-me/ts.svg"
+import awsLogo from "../../assets/get-to-know-me/aws.svg"
 
 const GetToKnowMeBlockContainer = styled(Box)`
 	 background-color: ${({ theme }) => theme.palette.secondary.light};
@@ -11,7 +21,6 @@ const GetToKnowMeBlockContainer = styled(Box)`
 
 const TitleContainer = styled(Box)`
 	 padding: 2rem;
-  	 
 `;
 
 
@@ -40,12 +49,52 @@ export default function GetToKnowMeBlock() {
 		},
 	]
 
+	let skillsArr = [
+		{
+			name: "HTML",
+			logo: htmlLogo
+		},
+		{
+			name: "CSS",
+			logo: cssLogo
+		},
+		{
+			name: "React",
+			logo: reactLogo
+		},
+		{
+			name: "NodeJS",
+			logo: nodeLogo
+		},
+		{
+			name: "Typescript",
+			logo: tsLogo
+		},
+		{
+			name: "Go lang",
+			logo: goLogo
+		},
+		{
+			name: "MongoDB",
+			logo: mongoLogo
+		},
+		{
+			name: "PostgreSQL",
+			logo: postgresqlLogo
+		},
+		{
+			name: "AWS Services",
+			logo: awsLogo
+		}
+	]
+
 	return (
 		<GetToKnowMeBlockContainer>
 			<TitleContainer>
 				<Typography variant="h5" color="text.light" sx={{ fontFamily: 'Lexend Peta, sans-serif' }}>P r o f e s s i o n a l&nbsp;&nbsp;&nbsp;&nbsp; E x p e r i e n c e</Typography>
 			</TitleContainer>
-			<Grid container spacing={2}>
+			<Grid container spacing={2} alignContent={'center'}>
+
 				{experienceArr.map((el) => {
 					return <Grid item xs={12} sm={6}>
 						<Box sx={{ height: '100%' }}>
@@ -53,6 +102,22 @@ export default function GetToKnowMeBlock() {
 						</Box>
 					</Grid>
 				})}
+
+					<Grid container spacing={1}>
+
+						{skillsArr.map((el) => {
+							return <Grid item xs={6} sm={5} md={3} spacing={3} sx={{ margin: '1rem' }}>
+								<Box>
+									<SkillBox name={el.name} logo={el.logo} />
+								</Box>
+							</Grid>
+						})}
+
+					</Grid>
+
+
+
+
 			</Grid>
 		</GetToKnowMeBlockContainer>
 	)
