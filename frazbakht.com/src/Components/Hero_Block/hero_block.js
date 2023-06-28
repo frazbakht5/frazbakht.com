@@ -13,30 +13,37 @@ const Item = styled(Paper)(({ theme }) => ({
 	color: theme.palette.text.secondary,
 }));
 
-const Portrait = styled(Box)`
+const HeroContainer = styled(Box)`
+padding-bottom: 2rem;
+`;
+
+const PortraitContainer = styled(Box)`
   height: 90%;
   width: 100%;
 `;
 
-const HeroContainer = styled(Box)`
-  padding-top: 2rem;
-  padding-bottom: 2rem;
-`;
-
 const PortraitImg = styled('img')({
 	maxWidth: '100%',
-	maxHeight: '100%',
+	height: 'auto',
 });
 
 const PaddedStack = styled(Stack)`
-  padding-top: 13rem;
+  padding-top: 10rem;
   padding-bottom: 10rem;
   padding-left: 2rem;
 `;
 
+const ScrollIconContainer = styled(Box)`
+  padding-left: 80%;
+    display: none;
+
+  ${({ theme }) => theme.breakpoints.up('sm')} {
+    display: block;
+  }
+`;
+
 const ScrollIcon = styled(ExpandMoreIcon)`
   font-size: 3rem;
-  margin-left: 10rem;
   animation: scrollAnimation 1s infinite;
   
   @keyframes scrollAnimation {
@@ -58,7 +65,7 @@ const HeroBlock = () => {
 	return (
 		<react.Fragment>
 			<HeroContainer>
-				<Grid container spacing={2}>
+				<Grid container spacing={2} justifyContent={'space-between'}>
 					<Grid item sm={7}>
 						<PaddedStack spacing={3}>
 							<Typography variant="body1" color="text.light" sx={{ fontFamily: 'Lexend Peta, sans-serif' }}>F R A Z&nbsp;&nbsp;&nbsp;&nbsp;B A K H T</Typography>
@@ -70,17 +77,15 @@ const HeroBlock = () => {
 								<Typography variant="h6" color="text.dark" fontWeight={'bold'}>or</Typography>
 								<Button variant='outlined' color="secondary">Get Resume</Button>
 							</Stack>
-							<ScrollIcon />
-
+							<ScrollIconContainer>
+								<ScrollIcon />
+							</ScrollIconContainer>
 						</PaddedStack>
 					</Grid>
-					<Grid item sm={5}>
-						<Portrait>
+					<Grid item sm={5} sx={{ display: { xs: 'none', sm: 'block' } }}>
+						<PortraitContainer>
 							<PortraitImg src={selfPicture} alt="self-pic" />
-						</Portrait>
-					</Grid>
-					<Grid item >
-						<ScrollIcon />
+						</PortraitContainer>
 					</Grid>
 				</Grid>
 			</HeroContainer>

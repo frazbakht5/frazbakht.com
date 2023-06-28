@@ -14,7 +14,8 @@ export const theme = createTheme({
 		text: {
 			main: "#878A8F",
 			light: "#97A6A8",
-			dark: "#0F141E"
+			dark: "#0F141E",
+			white:"#FFFFFF"
 		}
 
 	}
