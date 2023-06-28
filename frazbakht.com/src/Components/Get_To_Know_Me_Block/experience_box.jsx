@@ -33,7 +33,7 @@ const CircleImg = styled('img')({
 	height: 'auto',
 });
 
-export default function ExperienceBox() {
+export default function ExperienceBox(props) {
 	return (
 		<React.Fragment>
 			<ExperienceBoxContainer>
@@ -41,16 +41,16 @@ export default function ExperienceBox() {
 				<Stack direction="row" spacing={5}>
 
 					<DivideLine>
-						<CircleContainer>
+						{/* <CircleContainer>
 							<CircleImg src={circle} />
-						</CircleContainer>
+						</CircleContainer> */}
 					</DivideLine>
 
 					<Stack direction="column" spacing={0}>
 
-						<Typography variant="subtitle2" color="text.white">2017-2019</Typography>
-						<Typography variant="h6" color="text.white">Leed Software Development</Typography>
-						<Typography variant="subtitle1" color="text.white">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Consequatur deserunt eaque vero non dicta saepe nesciunt, cumque, soluta iusto unde eligendi eveniet. Quas!</Typography>
+						<Typography variant="subtitle2" color="text.white">{props.date}</Typography>
+						<Typography variant="h6" color="text.white">{props.title}</Typography>
+						<Typography variant="subtitle1" color="text.white">{props.details}</Typography>
 
 					</Stack>
 

@@ -31,6 +31,7 @@ const PaddedStack = styled(Stack)`
   padding-top: 10rem;
   padding-bottom: 10rem;
   padding-left: 2rem;
+  padding-right: 2rem;
 `;
 
 const ScrollIconContainer = styled(Box)`
