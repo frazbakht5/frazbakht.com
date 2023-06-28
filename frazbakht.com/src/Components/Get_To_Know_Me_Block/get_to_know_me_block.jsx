@@ -54,7 +54,6 @@ export default function GetToKnowMeBlock() {
 					</Grid>
 				})}
 			</Grid>
-			<Bar value={percentage} variant="determinate" />
 		</GetToKnowMeBlockContainer>
 	)
 }
