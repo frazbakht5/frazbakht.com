@@ -38,6 +38,7 @@ const logoImage = styled('img')`
 export default function SkillBox(props) {
 
 	return (
+		
 		<StyledBox>
 			<Stack direction="row" alignItems="center" justifyContent={'center'} spacing={3}>
 				<img

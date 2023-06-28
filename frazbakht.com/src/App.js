@@ -5,6 +5,7 @@ import HeroBlock from './Components/Hero_Block/hero_block';
 import Projects from './Components/Projects/projects';
 import Navbar from './Components/Navbar/navbar';
 import GetToKnowMeBlock from './Components/Get_To_Know_Me_Block/get_to_know_me_block';
+import ServicesBlock from './Components/Services_Block/services_block';
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
         <Navbar />
         <HeroBlock />
         <GetToKnowMeBlock />
+        <ServicesBlock />
 
         {/*   <Container maxWidth="xl">
           <div className="pages">

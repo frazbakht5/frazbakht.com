@@ -14,7 +14,7 @@ const Item = styled(Paper)(({ theme }) => ({
 }));
 
 const HeroContainer = styled(Box)`
-padding-bottom: 2rem;
+
 `;
 
 const PortraitContainer = styled(Box)`

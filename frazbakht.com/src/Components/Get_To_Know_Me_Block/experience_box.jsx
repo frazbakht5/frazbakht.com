@@ -37,7 +37,7 @@ export default function ExperienceBox(props) {
 	return (
 		<React.Fragment>
 			<ExperienceBoxContainer>
-				
+
 				<Stack direction="row" spacing={5}>
 
 					<DivideLine>
@@ -50,7 +50,7 @@ export default function ExperienceBox(props) {
 
 						<Typography variant="subtitle2" color="text.white">{props.date}</Typography>
 						<Typography variant="h6" color="text.white">{props.title}</Typography>
-						<Typography variant="subtitle1" color="text.white">{props.details}</Typography>
+						<Typography variant="subtitle1" color="text.white" >{props.details}</Typography>
 
 					</Stack>
 
