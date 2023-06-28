@@ -6,12 +6,16 @@ export const theme = createTheme({
 			main: "#e8e7e6"
 		},
 		secondary: {
-			main: "#1f1f1f"
+			main: "#0F141E"
 		},
-		midLevel:{
-			main:"#878787"
+		midLevel: {
+			main: "#878787"
+		},
+		text: {
+			main: "#878A8F",
+			light: "#97A6A8",
+			dark: "#0F141E"
 		}
 
 	}
-
 })
