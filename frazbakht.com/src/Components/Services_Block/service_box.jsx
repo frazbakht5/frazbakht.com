@@ -35,15 +35,18 @@ const PaddedStack = styled(Stack)`
     width: 100%;
     height: 100%;
     background: linear-gradient(to right, transparent 0%, rgba(255, 255, 255, 0.5) 50%, transparent 100%);
-    animation: shine 1s infinite;
+    animation: shine 2s infinite;
   }
 
   @keyframes shine {
-    from {
+    0% {
       transform: translateX(-50%);
     }
-    to {
+    50% {
       transform: translateX(0%);
+    }
+	100% {
+      transform: translateX(-50%);
     }
   }
 `;
