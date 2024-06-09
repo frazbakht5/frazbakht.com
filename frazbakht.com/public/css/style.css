@@ -1981,6 +1981,14 @@ h6 {
   top: -13px;
 }
 
+.dizme_tm_testimonials .subtitle
+{
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 500;
+  font-family: "Jost", sans-serif;
+  margin-bottom: 5px;
+}
 /*---------------------------------------------------*/
 /*	11) DIZME PARTNERS
 /*---------------------------------------------------*/
