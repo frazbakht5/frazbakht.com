@@ -118,21 +118,6 @@ const Contact = () => {
               <img src="img/brushes/contact/2.png" alt="image" />
             </div>
           </div>
-          <div className="dizme_tm_map wow fadeInUp" data-wow-duration="1s">
-            <div className="mapouter">
-              <div className="gmap_canvas">
-                <iframe
-                  height={375}
-                  style={{ width: "100%" }}
-                  id="gmap_canvas"
-                  src="https://maps.google.com/maps?q=2880%20Broadway,%20New%20York&t=&z=13&ie=UTF8&iwloc=&output=embed"
-                />
-                <a href="https://www.embedgooglemap.net/blog/divi-discount-code-elegant-themes-coupon" />
-                <br />
-              </div>
-            </div>
-            {/* Get your API here https://www.embedgooglemap.net */}
-          </div>
         </div>
         <div className="brush_1 wow fadeInLeft" data-wow-duration="1s">
           <img src="img/brushes/contact/1.png" alt="image" />
