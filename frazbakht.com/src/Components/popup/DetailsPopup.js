@@ -1,9 +1,30 @@
+import React, { useRef, useEffect } from "react";
+
 const DetailsPopup = ({ open, close }) => {
+  const modalRef = useRef();
+
+  const handleOverlayClick = (e) => {
+    if (modalRef.current && !modalRef.current.contains(e.target)) {
+      close();
+    }
+  };
+
+  useEffect(() => {
+    if (open) {
+      document.addEventListener("mousedown", handleOverlayClick);
+    } else {
+      document.removeEventListener("mousedown", handleOverlayClick);
+    }
+    return () => {
+      document.removeEventListener("mousedown", handleOverlayClick);
+    };
+  }, [open]);
+
   return (
     <div className={`dizme_tm_modalbox ${open ? "opened" : ""}`}>
-      <div className="box_inner">
+      <div className="box_inner" ref={modalRef}>
         <div className="close">
-          <a href="#" onClick={() => close()}>
+          <a href="#portfolio" onClick={() => close()}>
             <i className="icon-cancel" />
           </a>
         </div>
@@ -110,4 +131,5 @@ const DetailsPopup = ({ open, close }) => {
     </div>
   );
 };
+
 export default DetailsPopup;
