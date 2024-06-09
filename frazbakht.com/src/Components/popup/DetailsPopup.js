@@ -1,6 +1,6 @@
 import React, { useRef, useEffect } from "react";
 
-const DetailsPopup = ({ open, close }) => {
+const DetailsPopup = ({ open, close, currentProject }) => {
   const modalRef = useRef();
 
   const handleOverlayClick = (e) => {
@@ -39,7 +39,7 @@ const DetailsPopup = ({ open, close }) => {
               />
             </div>
             <div className="portfolio_main_title">
-              <h3>Global Evolution</h3>
+              <h3>{currentProject.title}</h3>
               <span>
                 <a href="#">Detail</a>
               </span>
@@ -48,8 +48,7 @@ const DetailsPopup = ({ open, close }) => {
             <div className="main_details">
               <div className="textbox">
                 <p>
-                  We live in a world where we need to move quickly and iterate
-                  on our ideas as flexibly as possible.
+                  {currentProject.shortDescription}
                 </p>
                 <p>
                   {`Mockups are useful both for the creative phase of the project
