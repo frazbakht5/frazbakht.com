@@ -1,5 +1,14 @@
 import Counter from "./Counter";
+import { useEffect, useState } from "react";
+import { fatchData } from "../utilits";
+
 const About = ({ dark }) => {
+  const [data, setData] = useState([]);
+  
+  useEffect(async () => {
+    setData(await fatchData("/static/about.json"));
+  }, []);
+
   return (
     <div className="dizme_tm_section" id="about">
       <div className="dizme_tm_about">
@@ -11,7 +20,7 @@ const About = ({ dark }) => {
                 <div className="numbers year">
                   <div className="wrapper">
                     <h3>
-                      <Counter end={18} />
+                      <Counter end={data.experience} />
                     </h3>
                     <span className="name">
                       Years of
@@ -23,7 +32,7 @@ const About = ({ dark }) => {
                 <div className="numbers project">
                   <div className="wrapper">
                     <h3>
-                      <Counter end={9} />K
+                      <Counter end={data.totalProjects} />+
                     </h3>
                     <span className="name">
                       Total
@@ -36,17 +45,12 @@ const About = ({ dark }) => {
             </div>
             <div className="right">
               <div className="title wow fadeInUp" data-wow-duration="1s">
-                <span>{`I'm a Designer`}</span>
-                <h3>I Can Design Anything You Want</h3>
+                <span>{`I'm a ${data.skill}`}</span>
+                <h3>{data.title}</h3>
               </div>
               <div className="text wow fadeInUp" data-wow-duration="1s">
                 <p>
-                  {`Hello there! I'm a web designer, and I'm very passionate and
-                  dedicated to my work. With 20 years experience as a
-                  professional web developer, I have acquired the skills and
-                  knowledge necessary to make your project a success. I enjoy
-                  every step of the design process, from discussion and
-                  collaboration.`}
+                  {data.bio}
                 </p>
               </div>
               <div
@@ -54,7 +58,7 @@ const About = ({ dark }) => {
                 data-wow-duration="1s"
               >
                 <a className="anchor" href="#contact">
-                  <span>Hire Me</span>
+                  <span>Hire Me!</span>
                 </a>
               </div>
             </div>
