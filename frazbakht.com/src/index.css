@@ -14,19 +14,19 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 
   /* Brand (light values; brighter in dark — see .dark) */
-  --color-brand: #7c3aed;       /* violet */
-  --color-brand-2: #0891b2;     /* cyan   */
-  --color-brand-3: #db2777;     /* pink   */
-  --color-brand-soft: #8b5cf6;
+  --color-brand: #2563eb;       /* blue   */
+  --color-brand-2: #0ea5e9;     /* sky    */
+  --color-brand-3: #06b6d4;     /* cyan   */
+  --color-brand-soft: #3b82f6;
 
   /* Semantic surfaces & text (LIGHT) */
-  --color-bg: #f3f3fb;
-  --color-bg-soft: #eaeaf6;
-  --color-fg: #14141f;
-  --color-fg-muted: #4b4b63;
-  --color-fg-subtle: #6b6b86;
-  --color-border: oklch(0.2 0.04 280 / 0.12);
-  --color-border-strong: oklch(0.2 0.04 280 / 0.26);
+  --color-bg: #f1f4f9;
+  --color-bg-soft: #e6ecf5;
+  --color-fg: #0f172a;
+  --color-fg-muted: #44506a;
+  --color-fg-subtle: #64748b;
+  --color-border: oklch(0.2 0.04 255 / 0.12);
+  --color-border-strong: oklch(0.2 0.04 255 / 0.26);
   --color-surface: oklch(1 0 0 / 0.55);
   --color-surface-2: oklch(1 0 0 / 0.85);
 
@@ -45,38 +45,38 @@
   --glass-border: oklch(1 0 0 / 0.7);
   --glass-blur: 16px;
   --glass-shadow:
-    0 14px 44px oklch(0.45 0.18 285 / 0.16),
+    0 14px 44px oklch(0.45 0.16 255 / 0.16),
     inset 0 1px 0 oklch(1 0 0 / 0.85);
   --glass-strong-shadow:
-    0 24px 60px oklch(0.45 0.18 285 / 0.2),
+    0 24px 60px oklch(0.45 0.16 255 / 0.2),
     inset 0 1px 0 oklch(1 0 0 / 0.9);
-  --grid-line: oklch(0.3 0.06 285 / 0.06);
-  --scrollbar-track: oklch(0.95 0.01 285);
+  --grid-line: oklch(0.3 0.06 255 / 0.06);
+  --scrollbar-track: oklch(0.95 0.01 255);
 }
 
 /* ============================================================
    DARK THEME OVERRIDES
    ============================================================ */
 .dark {
-  --color-brand: #8b5cf6;
-  --color-brand-2: #22d3ee;
-  --color-brand-3: #ec4899;
-  --color-brand-soft: #a78bfa;
+  --color-brand: #3b82f6;
+  --color-brand-2: #38bdf8;
+  --color-brand-3: #22d3ee;
+  --color-brand-soft: #60a5fa;
 
-  --color-bg: #07070d;
-  --color-bg-soft: #0b0b16;
-  --color-fg: #ffffff;
-  --color-fg-muted: oklch(0.9 0.02 260 / 0.66);
-  --color-fg-subtle: oklch(0.9 0.02 260 / 0.42);
+  --color-bg: #070a12;
+  --color-bg-soft: #0b0f1a;
+  --color-fg: #f8fafc;
+  --color-fg-muted: oklch(0.9 0.02 255 / 0.66);
+  --color-fg-subtle: oklch(0.9 0.02 255 / 0.42);
   --color-border: oklch(1 0 0 / 0.1);
   --color-border-strong: oklch(1 0 0 / 0.26);
   --color-surface: oklch(1 0 0 / 0.04);
   --color-surface-2: oklch(1 0 0 / 0.08);
 
   --glass-bg: oklch(1 0 0 / 0.06);
-  --glass-strong-bg: oklch(0.16 0.02 280 / 0.82);
-  --glass-solid: oklch(0.16 0.02 280 / 0.96);
-  --glass-strong-solid: oklch(0.14 0.02 280 / 0.97);
+  --glass-strong-bg: oklch(0.16 0.03 255 / 0.82);
+  --glass-solid: oklch(0.16 0.03 255 / 0.96);
+  --glass-strong-solid: oklch(0.14 0.03 255 / 0.97);
   --glass-border: oklch(1 0 0 / 0.1);
   --glass-blur: 18px;
   --glass-shadow:
@@ -86,7 +86,7 @@
     0 24px 70px oklch(0 0 0 / 0.55),
     inset 0 1px 0 oklch(1 0 0 / 0.08);
   --grid-line: oklch(1 0 0 / 0.045);
-  --scrollbar-track: #07070d;
+  --scrollbar-track: #070a12;
 }
 
 /* ============================================================
@@ -236,7 +236,7 @@ html.lenis, html.lenis body { height: auto; }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 
 .shimmer {
-  background: linear-gradient(100deg, oklch(0.6 0.02 285 / 0.06) 30%, oklch(0.6 0.02 285 / 0.16) 50%, oklch(0.6 0.02 285 / 0.06) 70%);
+  background: linear-gradient(100deg, oklch(0.6 0.02 255 / 0.06) 30%, oklch(0.6 0.02 255 / 0.16) 50%, oklch(0.6 0.02 255 / 0.06) 70%);
   background-size: 200% 100%;
   animation: shimmer 1.4s linear infinite;
 }

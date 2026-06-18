@@ -32,7 +32,7 @@ export default function Footer() {
               onClick={() => scrollTo('#home')}
               className="flex items-center gap-2.5 font-display text-lg font-bold text-fg"
             >
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-brand via-fuchsia-500 to-brand-2 text-white shadow-lg shadow-brand/30">
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-brand via-brand-soft to-brand-2 text-white shadow-lg shadow-brand/30">
                 F
               </span>
               Fraz<span className="text-gradient">.dev</span>

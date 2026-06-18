@@ -15,13 +15,13 @@ export default function Background() {
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-bg">
       <motion.div style={{ y: y1 }} className="absolute -left-[10%] -top-[10%] h-[46vw] w-[46vw]">
-        <div className="aurora-blob animate-aurora-1 h-full w-full bg-violet-300/70 dark:bg-violet-600/60" />
+        <div className="aurora-blob animate-aurora-1 h-full w-full bg-blue-300/70 dark:bg-blue-600/60" />
       </motion.div>
       <motion.div style={{ y: y2 }} className="absolute -right-[12%] top-[6%] h-[42vw] w-[42vw]">
-        <div className="aurora-blob animate-aurora-2 h-full w-full bg-sky-300/60 dark:bg-cyan-500/45" />
+        <div className="aurora-blob animate-aurora-2 h-full w-full bg-sky-300/60 dark:bg-sky-500/45" />
       </motion.div>
       <motion.div style={{ y: y3 }} className="absolute left-[22%] top-[52%] h-[40vw] w-[40vw]">
-        <div className="aurora-blob animate-aurora-3 h-full w-full bg-fuchsia-300/60 dark:bg-fuchsia-600/45" />
+        <div className="aurora-blob animate-aurora-3 h-full w-full bg-cyan-300/60 dark:bg-cyan-500/45" />
       </motion.div>
 
       <div className="absolute inset-0 bg-grid" />

@@ -82,7 +82,7 @@ function Orb({ reduced, pointer }) {
     <Float speed={reduced ? 0 : 1.2} rotationIntensity={reduced ? 0 : 0.4} floatIntensity={reduced ? 0 : 0.8}>
       <Icosahedron ref={mesh} args={[1.0, 20]}>
         <MeshDistortMaterial
-          color="#8b5cf6"
+          color="#3b82f6"
           distort={reduced ? 0.2 : 0.4}
           speed={reduced ? 0 : 1.6}
           roughness={0.18}
@@ -123,9 +123,9 @@ export default function ScrollOrb() {
         frameloop={reduced ? 'demand' : 'always'}
       >
         <ambientLight intensity={dark ? 0.4 : 0.85} />
-        <directionalLight position={[3, 2, 5]} intensity={dark ? 2.8 : 2.4} color="#8b5cf6" />
-        <directionalLight position={[-4, 1, 3]} intensity={dark ? 2.4 : 2.0} color="#22d3ee" />
-        <directionalLight position={[0, -3, 4]} intensity={dark ? 2.0 : 1.6} color="#ec4899" />
+        <directionalLight position={[3, 2, 5]} intensity={dark ? 2.8 : 2.4} color="#3b82f6" />
+        <directionalLight position={[-4, 1, 3]} intensity={dark ? 2.4 : 2.0} color="#38bdf8" />
+        <directionalLight position={[0, -3, 4]} intensity={dark ? 2.0 : 1.6} color="#22d3ee" />
         <Orb reduced={reduced} pointer={pointer} />
       </Canvas>
     </div>

@@ -46,7 +46,7 @@ export default function Navbar() {
             onClick={() => go('#home')}
             className="group flex items-center gap-2.5 font-display text-lg font-bold text-fg"
           >
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-brand via-fuchsia-500 to-brand-2 text-white shadow-lg shadow-brand/30 transition-transform duration-300 group-hover:scale-105">
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-brand via-brand-soft to-brand-2 text-white shadow-lg shadow-brand/30 transition-transform duration-300 group-hover:scale-105">
               F
             </span>
             <span>

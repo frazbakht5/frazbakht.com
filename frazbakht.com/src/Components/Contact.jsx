@@ -183,7 +183,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={status === 'sending'}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand via-fuchsia-500 to-brand-2 px-6 py-3.5 text-sm font-semibold text-white shadow-[0_10px_30px_-6px_rgba(124,58,237,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_40px_-6px_rgba(8,145,178,0.45)] disabled:pointer-events-none disabled:opacity-70"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand via-brand-soft to-brand-2 px-6 py-3.5 text-sm font-semibold text-white shadow-[0_10px_30px_-6px_rgba(37,99,235,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_40px_-6px_rgba(14,165,233,0.45)] disabled:pointer-events-none disabled:opacity-70"
                 >
                   {status === 'sending' ? (
                     <>

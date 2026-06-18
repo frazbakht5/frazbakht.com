@@ -6,7 +6,7 @@
 
 // Helper: on-brand labeled placeholder image. Swap for real screenshots.
 const shot = (text, w = 1280, h = 800) =>
-  `https://placehold.co/${w}x${h}/0b0b16/a78bfa?font=raleway&text=${encodeURIComponent(text)}`
+  `https://placehold.co/${w}x${h}/0b0f1a/60a5fa?font=raleway&text=${encodeURIComponent(text)}`
 
 export const categories = ['All', 'Full-Stack', 'Frontend', 'SaaS', 'Realtime']
 
@@ -20,7 +20,7 @@ export const projects = [
     year: '2024',
     role: 'Lead Full-Stack Developer',
     featured: true,
-    accent: 'from-violet-500 via-fuchsia-500 to-cyan-400',
+    accent: 'from-blue-500 via-sky-500 to-cyan-400',
     tech: ['React', 'Redux Toolkit', 'Node.js', 'Express', 'MongoDB', 'Stripe', 'Tailwind'],
     summary: 'A modern storefront + admin dashboard handling thousands of orders a month.',
     problem:
@@ -58,7 +58,7 @@ export const projects = [
     year: '2023',
     role: 'Full-Stack Developer',
     featured: true,
-    accent: 'from-cyan-400 via-sky-500 to-violet-500',
+    accent: 'from-sky-400 via-blue-500 to-cyan-500',
     tech: ['React', 'Node.js', 'Express', 'MongoDB', 'Socket.IO', 'Redux'],
     summary: 'Trello-style boards with live multi-user collaboration and presence.',
     problem:
@@ -96,7 +96,7 @@ export const projects = [
     year: '2023',
     role: 'Full-Stack Developer',
     featured: false,
-    accent: 'from-emerald-400 via-teal-400 to-cyan-400',
+    accent: 'from-teal-400 via-cyan-500 to-sky-500',
     tech: ['React', 'Node.js', 'Express', 'MongoDB', 'WebRTC', 'Twilio'],
     summary: 'HIPAA-minded booking, video consults and patient records in one app.',
     problem:
@@ -134,7 +134,7 @@ export const projects = [
     year: '2022',
     role: 'Frontend Engineer',
     featured: false,
-    accent: 'from-fuchsia-500 via-violet-500 to-indigo-500',
+    accent: 'from-blue-600 via-blue-500 to-sky-400',
     tech: ['React', 'TypeScript', 'Recharts', 'Tailwind', 'Node.js'],
     summary: 'Beautiful, data-dense dashboard turning transactions into insight.',
     problem:
@@ -172,7 +172,7 @@ export const projects = [
     year: '2022',
     role: 'Full-Stack Developer',
     featured: false,
-    accent: 'from-amber-400 via-orange-500 to-pink-500',
+    accent: 'from-cyan-400 via-sky-500 to-blue-600',
     tech: ['React', 'Node.js', 'Express', 'MongoDB', 'Mapbox', 'Redux'],
     summary: 'Map-based property search with saved searches and agent tools.',
     problem:
@@ -210,7 +210,7 @@ export const projects = [
     year: '2021',
     role: 'Full-Stack Developer',
     featured: false,
-    accent: 'from-indigo-500 via-violet-500 to-fuchsia-500',
+    accent: 'from-blue-700 via-blue-500 to-cyan-400',
     tech: ['React', 'Node.js', 'Express', 'MongoDB', 'Mux', 'Stripe'],
     summary: 'Course platform with streaming video, quizzes and certificates.',
     problem:

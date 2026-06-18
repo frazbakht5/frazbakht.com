@@ -14,7 +14,7 @@ import Button from './ui/Button'
 const EASE = [0.22, 1, 0.36, 1]
 
 const STORY = (p) => [
-  { label: 'The challenge', body: p.problem, color: '#fb7185' },
+  { label: 'The challenge', body: p.problem, color: '#60a5fa' },
   { label: 'What I built', body: p.solution, color: '#22d3ee' },
   { label: 'The result', body: p.result, color: '#34d399' },
 ]
