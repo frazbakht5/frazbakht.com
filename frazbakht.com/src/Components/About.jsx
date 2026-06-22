@@ -51,29 +51,33 @@ export default function About() {
 
         {/* Intro: bio + quick facts */}
         <div className="mt-16 grid items-start gap-8 lg:grid-cols-[1.3fr_1fr]">
-          <Reveal className="space-y-5 text-base leading-relaxed text-fg-muted sm:text-lg">
-            <p>
-              I&apos;m {site.firstName}, a {site.role.toLowerCase()} with{' '}
-              <span className="font-semibold text-fg">{site.yearsExperience}+ years</span> of
-              experience building production web apps for startups, agencies and businesses around
-              the world.
-            </p>
-            <p>
-              I work across the whole stack — crafting responsive React front-ends, designing robust
-              Node.js &amp; Express APIs, and modelling data in MongoDB — so you get one accountable
-              partner who can take an idea from first sketch to a deployed, scalable product.
-            </p>
-            <ul className="grid gap-3 pt-2 sm:grid-cols-2">
-              {STRENGTHS.map((s) => (
-                <li key={s} className="flex items-start gap-3 text-base text-fg-muted">
-                  <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand to-brand-2">
-                    <HiCheck className="h-3.5 w-3.5 text-white" />
-                  </span>
-                  {s}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+          {/* strong halo: the swaying orb passes directly behind this body copy,
+              and the opaque core would otherwise make it unreadable in light mode. */}
+          <OrbAnchor strength="strong">
+            <Reveal className="space-y-5 text-base leading-relaxed text-fg-muted sm:text-lg">
+              <p>
+                I&apos;m {site.firstName}, a {site.role.toLowerCase()} with{' '}
+                <span className="font-semibold text-fg">{site.yearsExperience}+ years</span> of
+                experience building production web apps for startups, agencies and businesses around
+                the world.
+              </p>
+              <p>
+                I work across the whole stack — crafting responsive React front-ends, designing robust
+                Node.js &amp; Express APIs, and modelling data in MongoDB — so you get one accountable
+                partner who can take an idea from first sketch to a deployed, scalable product.
+              </p>
+              <ul className="grid gap-3 pt-2 sm:grid-cols-2">
+                {STRENGTHS.map((s) => (
+                  <li key={s} className="flex items-start gap-3 text-base text-fg-muted">
+                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand to-brand-2">
+                      <HiCheck className="h-3.5 w-3.5 text-white" />
+                    </span>
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </OrbAnchor>
 
           <Reveal delay={0.1}>
             <GlassCard strong className="p-6">

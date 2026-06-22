@@ -8,7 +8,8 @@ function getInitialTheme() {
   if (typeof window === 'undefined') return 'light'
   const saved = localStorage.getItem('theme')
   if (saved === 'light' || saved === 'dark') return saved
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  // Default to light unless the user has explicitly chosen dark before.
+  return 'light'
 }
 
 /**

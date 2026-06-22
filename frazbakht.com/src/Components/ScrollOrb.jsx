@@ -10,6 +10,9 @@ import { useTheme } from '../lib/theme'
 // it — instead of dead-center over the headline.
 const SWAY_CYCLES = 2
 const SWAY_WIDTH = 0.3
+// Shifts the whole sway horizontally (fraction of viewport width). Negative nudges
+// the orb left so its hero rest position isn't parked too far to the right.
+const SWAY_CENTER = -0.08
 
 /**
  * A continuously-animated metallic core (its surface flows/distorts on its own)
@@ -31,7 +34,9 @@ function Orb({ reduced, pointer, dark }) {
     const doc = document.documentElement
     const maxScroll = doc.scrollHeight - window.innerHeight
     const progress = maxScroll > 0 ? Math.min(Math.max(window.scrollY / maxScroll, 0), 1) : 0
-    const targetX = Math.cos(progress * Math.PI * 2 * SWAY_CYCLES) * (state.viewport.width * SWAY_WIDTH)
+    const targetX =
+      Math.cos(progress * Math.PI * 2 * SWAY_CYCLES) * (state.viewport.width * SWAY_WIDTH) +
+      state.viewport.width * SWAY_CENTER
 
     // Snap into place on the first frame, then ease smoothly so the sway stays
     // fluid even when the scroll position jumps.
@@ -41,29 +46,31 @@ function Orb({ reduced, pointer, dark }) {
     placed.current = true
 
     if (!reduced) {
-      g.rotation.y += delta * 0.15
-      g.rotation.x += (pointer.current.y * 0.3 - g.rotation.x) * 0.04
-      g.rotation.z += (pointer.current.x * 0.2 - g.rotation.z) * 0.04
+      g.rotation.y += delta * 0.09
+      g.rotation.x += (pointer.current.y * 0.25 - g.rotation.x) * 0.04
+      g.rotation.z += (pointer.current.x * 0.18 - g.rotation.z) * 0.04
       // outer shell drifts the opposite way for a layered, holographic feel
       if (shell.current) {
-        shell.current.rotation.y -= delta * 0.1
-        shell.current.rotation.x += delta * 0.06
+        shell.current.rotation.y -= delta * 0.06
+        shell.current.rotation.x += delta * 0.04
       }
     }
   })
 
   const core = dark ? '#3b82f6' : '#2563eb'
-  const edge = dark ? '#67e8f9' : '#22d3ee'
+  // Light mode sits on a pale background, so the shell needs a deeper, more
+  // saturated edge color to stay visible (dark mode can use a bright cyan).
+  const edge = dark ? '#67e8f9' : '#0e7490'
 
   return (
     <Float speed={reduced ? 0 : 1.2} rotationIntensity={reduced ? 0 : 0.4} floatIntensity={reduced ? 0 : 0.8}>
       <group ref={group}>
         {/* Continuously-animated, flowing metallic core */}
-        <Icosahedron args={[1.0, 24]}>
+        <Icosahedron args={[1.0, 8]}>
           <MeshDistortMaterial
             color={core}
-            distort={reduced ? 0.15 : 0.42}
-            speed={reduced ? 0 : 2.2}
+            distort={reduced ? 0.12 : 0.3}
+            speed={reduced ? 0 : 1.4}
             metalness={0.5}
             roughness={0.18}
             clearcoat={0.9}
@@ -75,7 +82,7 @@ function Orb({ reduced, pointer, dark }) {
 
         {/* Outer holographic wireframe shell */}
         <Icosahedron ref={shell} args={[1.7, 1]}>
-          <meshBasicMaterial color={edge} wireframe transparent opacity={dark ? 0.16 : 0.12} />
+          <meshBasicMaterial color={edge} wireframe transparent opacity={dark ? 0.12 : 0.28} />
         </Icosahedron>
       </group>
     </Float>
@@ -101,7 +108,7 @@ export default function ScrollOrb() {
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0" style={{ zIndex: -5 }}>
       <Canvas
-        dpr={[1, 1.8]}
+        dpr={[1, 1.5]}
         camera={{ position: [0, 0, 6.5], fov: 45 }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         style={{ background: 'transparent' }}

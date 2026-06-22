@@ -194,7 +194,7 @@ html.lenis, html.lenis body { height: auto; }
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
-  animation: gradient-pan 6s linear infinite;
+  animation: gradient-pan 14s linear infinite;
 }
 
 /* ============================================================
@@ -203,11 +203,11 @@ html.lenis, html.lenis body { height: auto; }
 .aurora-blob {
   position: absolute;
   border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.55;
+  filter: blur(100px);
+  opacity: 0.38;
   will-change: transform;
 }
-.dark .aurora-blob { opacity: 0.5; filter: blur(80px); }
+.dark .aurora-blob { opacity: 0.36; filter: blur(90px); }
 
 .bg-grid {
   background-image:

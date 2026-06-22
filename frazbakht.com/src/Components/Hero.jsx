@@ -18,8 +18,12 @@ export default function Hero() {
   const { scrollTo } = useScrollTo()
   const heroRef = useRef(null)
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
-  const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '45%'])
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0])
+  // Drift the hero up and fade it out as you scroll past. Upward (negative) so it
+  // exits the way the scroll is going — a downward drift fights the scroll and
+  // reads as the content "coming back". Opacity is monotonic + clamped, so once
+  // it's gone it stays gone.
+  const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '-14%'])
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0])
 
   return (
     <section id="home" ref={heroRef} className="relative flex min-h-screen items-center pt-28 pb-16">
@@ -83,21 +87,24 @@ export default function Hero() {
             transition={{ delay: 0.7, duration: 0.9 }}
             className="pointer-events-none absolute inset-0"
           >
-            <div className="animate-float absolute left-1 top-10 [animation-delay:-2s]">
-              <div className="glass flex items-center gap-1.5 rounded-2xl px-4 py-3 text-sm">
+            {/* Top-left */}
+            <div className="absolute left-2 top-6">
+              <div className="animate-float glass flex items-center gap-1.5 rounded-2xl px-4 py-3 text-sm [animation-delay:-2s]">
                 <FaStar className="h-3.5 w-3.5 text-amber-400" />
                 <span className="font-semibold text-fg">5.0</span>
                 <span className="text-fg-subtle">Top Rated</span>
               </div>
             </div>
-            <div className="animate-float absolute right-1 top-4 [animation-delay:-4s]">
-              <div className="glass rounded-2xl px-4 py-3">
+            {/* Top-right — mirrors the top-left chip */}
+            <div className="absolute right-2 top-6">
+              <div className="animate-float glass rounded-2xl px-4 py-3 [animation-delay:-4s]">
                 <div className="font-display text-xl font-bold text-fg">{site.yearsExperience}+ yrs</div>
                 <div className="text-[11px] text-fg-subtle">Experience</div>
               </div>
             </div>
-            <div className="animate-float absolute bottom-6 left-5 [animation-delay:-1s]">
-              <div className="glass flex items-center gap-2 rounded-2xl px-4 py-3">
+            {/* Bottom-center — anchors the symmetric triangle */}
+            <div className="absolute bottom-6 left-1/2 -translate-x-1/2">
+              <div className="animate-float glass flex items-center gap-2 rounded-2xl px-4 py-3 [animation-delay:-1s]">
                 <SiReact className="h-4 w-4" style={{ color: '#61DAFB' }} />
                 <SiNodedotjs className="h-4 w-4" style={{ color: '#5FA04E' }} />
                 <SiMongodb className="h-4 w-4" style={{ color: '#47A248' }} />
@@ -108,14 +115,17 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Tech marquee */}
-      <div className="absolute inset-x-0 bottom-6 mx-auto hidden max-w-5xl px-5 md:block">
+      {/* Tech marquee — fades on the same scroll progress as the rest of the hero */}
+      <motion.div
+        style={{ opacity: contentOpacity }}
+        className="absolute inset-x-0 bottom-6 mx-auto hidden max-w-5xl px-5 md:block"
+      >
         <Marquee
           items={heroStack}
           gap="gap-8"
           renderItem={(tech) => <span className="text-sm font-medium tracking-wide text-fg-subtle">{tech}</span>}
         />
-      </div>
+      </motion.div>
     </section>
   )
 }
